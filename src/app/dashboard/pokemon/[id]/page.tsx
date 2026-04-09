@@ -3,7 +3,6 @@ import { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 
-
 interface Props {
   params: Promise<{ id: string }>
   searchParams: Promise<{ [key: string]: string | string[] | undefined }>
@@ -36,22 +35,16 @@ const getPokemon = async (id: string): Promise<Pokemon> => {
       cache: 'force-cache' //TODO: cambiar esto en un futuro
     }).then(res => res.json())
 
-    // console.log('ser cargo: ' + pokemon.name);
-
-
     return pokemon
   } catch (error) {
     notFound();
   }
-
-
 
 }
 
 export default async function PokemonPage({ params }: Props) {
 
   const pokemon = await getPokemon((await params).id);
-
 
   return (
     <div className="flex mt-5 flex-col items-center text-slate-800">
@@ -68,8 +61,6 @@ export default async function PokemonPage({ params }: Props) {
               alt={`Imagen del pokemon ${pokemon.name}`}
               className="mb-5"
             />
-
-
             <div className="flex flex-wrap">
               {
                 pokemon.moves.map(move => (
@@ -80,7 +71,6 @@ export default async function PokemonPage({ params }: Props) {
           </div>
         </div>
         <div className="grid grid-cols-2 gap-4 px-2 w-full">
-
           <div className="flex flex-col items-start justify-center rounded-2xl bg-white bg-clip-border px-3 py-4  drop-shadow-lg ">
             <p className="text-sm text-gray-600">Types</p>
             <div className="text-base font-medium text-navy-700 flex">
@@ -91,7 +81,6 @@ export default async function PokemonPage({ params }: Props) {
               }
             </div>
           </div>
-
           <div className="flex flex-col items-start justify-center rounded-2xl bg-white bg-clip-border px-3 py-4  drop-shadow-lg ">
             <p className="text-sm text-gray-600">Peso</p>
             <span className="text-base font-medium text-navy-700 flex">
@@ -100,55 +89,42 @@ export default async function PokemonPage({ params }: Props) {
               }
             </span>
           </div>
-
           <div className="flex flex-col justify-center rounded-2xl bg-white bg-clip-border px-3 py-4  drop-shadow-lg">
             <p className="text-sm text-gray-600">Regular Sprites</p>
             <div className="flex justify-center">
-
               <Image
                 src={pokemon.sprites.front_default}
                 width={100}
                 height={100}
                 alt={`sprite ${pokemon.name}`}
               />
-
               <Image
                 src={pokemon.sprites.back_default}
                 width={100}
                 height={100}
                 alt={`sprite ${pokemon.name}`}
               />
-
             </div>
           </div>
-
           <div className="flex flex-col justify-center rounded-2xl bg-white bg-clip-border px-3 py-4  drop-shadow-lg">
             <p className="text-sm text-gray-600">Shiny Sprites</p>
             <div className="flex justify-center">
-
               <Image
                 src={pokemon.sprites.front_shiny}
                 width={100}
                 height={100}
                 alt={`sprite ${pokemon.name}`}
               />
-
               <Image
                 src={pokemon.sprites.back_shiny}
                 width={100}
                 height={100}
                 alt={`sprite ${pokemon.name}`}
               />
-
             </div>
           </div>
-
-
-
         </div>
       </div>
     </div>
   );
 }
-
-

@@ -10,23 +10,19 @@ const getPokemons = async (limit = 20, offset = 0): Promise<SimplePokemon[]> => 
         name: pokemon.name,
     }))
 
-    // throw new Error('Error del lado del server')
-
     return pokemons;
-
 }
-
 
 export const metadata = {
     title: 'Pokemons',
     description: 'A page with a list of Pokemon',
-};
+}
+
 export default async function PokemonsPage() {
 
     const pokemons = await getPokemons(80)
 
     return (
-
         <div className="flex flex-col items-center">
             <h1>Pokemons Page</h1>
 

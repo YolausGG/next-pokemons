@@ -49,7 +49,6 @@ export const Sidebar = () => {
                     </span>
                 </a>
             </div>
-
             <div id="nav" className="w-full px-6">
                 {
                 menuItems.map(menuItem => (

@@ -1,4 +1,3 @@
-
 export const metadata = {
  title: "Pokemon Page",
  description: 'Pokemon homepage',
