@@ -5,7 +5,7 @@ export const metadata = {
   description: 'Shopping Cart',
 };
 
-export default function CounterPage() {
+export default function CounterPage() {  
 
   return (
     <div className="flex flex-col items-center justify-center w-full h-full">

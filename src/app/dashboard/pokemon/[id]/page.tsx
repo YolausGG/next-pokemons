@@ -1,5 +1,6 @@
 import { Pokemon } from "@/src/pokemons";
 import { Metadata } from "next";
+import { cacheTag } from "next/cache";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 
@@ -7,6 +8,26 @@ interface Props {
   params: Promise<{ id: string }>
   searchParams: Promise<{ [key: string]: string | string[] | undefined }>
 }
+
+export async function generateStaticParams() {
+
+  const static151Pokemons = Array.from({ length: 151 }).map((v, i) => `${i + 1}`);
+
+  return static151Pokemons.map(id => (
+    { id: id }
+  ));
+
+  // return [
+  //   { id: '1' },
+  //   { id: '2' },
+  //   { id: '3' },
+  //   { id: '4' },
+  //   { id: '5' },
+  //   { id: '6' },
+  //   { id: '7' },
+  // ]
+}
+
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
@@ -29,6 +50,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 const getPokemon = async (id: string): Promise<Pokemon> => {
+  'use cache'
+  cacheTag('pokemon', id)
 
   try {
     const pokemon = await fetch(`https://pokeapi.co/api/v2/pokemon/${id}`, {

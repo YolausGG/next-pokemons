@@ -1,2 +1,4 @@
-export { Sidebar } from "./Sidebar";
-export { SidebarMenuItem } from "./SidebarMenuItem";
+export { Sidebar } from "./Sidebar/Sidebar";
+
+export { WidgetsGrid } from "./dashboard/WidgetsGrid";
+export { SimpleWidget } from "./dashboard/SimpleWidget";

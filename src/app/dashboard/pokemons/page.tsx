@@ -1,3 +1,4 @@
+import { cacheTag } from "next/cache";
 import { PokemonsResponse, SimplePokemon, PokemonGrid } from "../../../pokemons";
 
 const getPokemons = async (limit = 20, offset = 0): Promise<SimplePokemon[]> => {
@@ -19,14 +20,16 @@ export const metadata = {
 }
 
 export default async function PokemonsPage() {
+    'use cache'
+    cacheTag('pokemons')
 
-    const pokemons = await getPokemons(80)
+    const pokemons = await getPokemons(151)
 
     return (
         <div className="flex flex-col items-center">
             <h1>Pokemons Page</h1>
 
-            <span className="text-2xl my-2">Listado de Pokémons <small>estático</small></span>
+            <span className="text-2xl my-2">Listado de Pokémons <small className="text-blue-500">estático</small></span>
 
             <PokemonGrid pokemons={pokemons} />
         </div>
